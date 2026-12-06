@@ -11,17 +11,20 @@ const NavMonth = observer(() => {
     setCurrentMonth(monthId);
   };
   return (
-    <ul className={styles.NavMonth}>
-      {expenseStore.months.map((month) => (
-        <li
-          key={month.id}
-          className={`${styles.NavMonth_li} ${month.id === currentMonth ? styles.NavMonth_li_active : ''}`}
-          onClick={() => handleSetMonth(month.id)}
-        >
-          {month.id}
-        </li>
-      ))}
-    </ul>
+    <div className={styles.NavMonth_wrapper}>
+      <h2>Месяц:</h2>
+      <ul className={styles.NavMonth}>
+        {expenseStore.months.map((month) => (
+          <li
+            key={month.id}
+            className={`${styles.NavMonth_li} ${month.id === currentMonth ? styles.NavMonth_li_active : ''}`}
+            onClick={() => handleSetMonth(month.id)}
+          >
+            {month.id}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 });
 

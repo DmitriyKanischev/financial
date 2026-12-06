@@ -1,21 +1,22 @@
-import { makeAutoObservable, runInAction } from "mobx";
+import { makeAutoObservable, runInAction } from 'mobx';
 import type {
   categoriesType,
+  monthTransactionsType,
   iconsType,
   colorsType,
   monthsType,
-} from "../types/index";
+} from '../types/index';
 
 export class ExpenseStore {
   categories: categoriesType = [];
   icons: iconsType = [];
   colors: colorsType = [];
   months: monthsType[] = [];
-  transactions = [];
+  transactions: monthTransactionsType[] = [];
   error: string | null = null;
   isLoading = false;
 
-  selectedMonthId: number | null = new Date().getMonth(); //Current month
+  selectedMonthId: number | null = new Date().getMonth() + 1; //Current month
 
   constructor() {
     makeAutoObservable(this);
@@ -26,7 +27,7 @@ export class ExpenseStore {
     this.isLoading = true;
 
     try {
-      const data = await import("../data/data.json");
+      const data = await import('../data/data.json');
 
       runInAction(() => {
         this.categories = data.categories;
@@ -39,7 +40,7 @@ export class ExpenseStore {
       });
     } catch (error) {
       runInAction(() => {
-        this.error = error instanceof Error ? error.message : "Unknown error";
+        this.error = error instanceof Error ? error.message : 'Unknown error';
         this.isLoading = false;
       });
     }
