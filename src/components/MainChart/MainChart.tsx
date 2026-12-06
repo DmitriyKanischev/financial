@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { useStore } from '../../hooks/useStore';
 import { Doughnut } from 'react-chartjs-2';
+import styles from './MainChart.module.scss';
 
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 
@@ -53,9 +54,9 @@ const MainChart: React.FC = observer(() => {
   return isLoading ? (
     <div>Loading...</div>
   ) : (
-    <div style={{ width: '600px', height: '400px' }}>
+    <section className={`${styles.MainChart_wrapper} common_border`}>
       <Doughnut data={data} options={options} />
-    </div>
+    </section>
   );
 });
 
